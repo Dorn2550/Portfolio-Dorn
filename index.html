@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dorn Rakkha</title>
+<meta name="claude:search" content="Personal portfolio and resume website of Dorn Rakkha, a computer engineering student. It opens with a 3D scene: a white robot on an orange basketball court that dodges the cursor, scans the court, comes apart and dunks a ball as you scroll. Below are seven projects with screenshots, a working debt-settling demo, activity photos, education, skills and contact links. A button switches the page between English and Thai.">
+<meta name="description" content="Dorn Rakkha, computer engineering student at SIIT, Thammasat University. Real-time systems, web apps and games.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Prompt:wght@400;500;600;700&display=swap">
+<style>
+html,body{background:#fff}
+:root{--ink:#16110e;--court:#ff5b1f;--sky:#93d6ff;--soft:#5d544e;--line:#ded8d3;--pad:clamp(16px,4vw,56px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;color:var(--ink);color-scheme:light;font:400 17px/1.55 Archivo,Prompt,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:750;font-stretch:118%;line-height:1.02;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,68px)}
+p{margin:0;text-wrap:pretty}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1.5px}
+[hidden]{display:none!important}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1360px;margin:auto;padding-inline:var(--pad)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:2px solid var(--ink);border-radius:6px;background:var(--ink);color:#fff;font:600 16px/1 Archivo,Prompt,Arial,sans-serif;text-decoration:none;cursor:pointer;transition:background .15s,color .15s}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn:hover{background:#fff;color:var(--ink)}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px;box-shadow:0 0 0 3px var(--ink)}
+.lang{border:2px solid var(--ink);border-radius:6px;background:none;color:inherit;font:600 15px/1 Archivo,Prompt,sans-serif;min-width:46px;height:36px;padding:0 9px;align-self:center;cursor:pointer}.lang:hover{background:var(--ink);color:#fff}
+.nw{white-space:nowrap;font-style:normal}
+html:lang(th) body{line-height:1.65}
+html:lang(th) :is(h2,h3,h4):not(#x){letter-spacing:0;line-height:1.25;font-weight:700}
+html:lang(th) :is(.low,.big,.four,.beat,.end) p{line-height:1.6}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<script>
+{ // use the 3D story only where it can run well
+  let ok=false;try{ok=!!document.createElement('canvas').getContext('webgl2')&&!matchMedia('(prefers-reduced-motion:reduce)').matches}catch{}
+  if(ok)document.documentElement.classList.add('live');
+}
+</script>
+<style>
+.story{background:var(--court);position:relative}
+.stage{position:relative;overflow:hidden}
+.poster,.gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+html:not(.live) .gl{display:none}html:not(.live) :is(.poster,.hero){height:max(600px,100svh)}html:not(.live) .hero{position:relative}
+.poster{object-fit:cover;transition:opacity .5s}.gl{opacity:0;transition:opacity .5s;touch-action:pan-y}
+.ready .gl{opacity:1}.ready .poster{opacity:0}
+.hero{position:absolute;inset:0;display:flex;flex-direction:column;pointer-events:none}
+.hero a,.hero button{pointer-events:auto}
+.nav{display:flex;gap:4px 28px;padding:18px var(--pad);font-weight:600}
+.nav a{text-decoration:none;padding:10px 0}.nav a:hover{text-decoration:underline}
+.nav a:first-child{margin-right:auto}
+.hero h1{font-size:clamp(62px,11.4vw,190px);font-weight:800;font-stretch:125%;line-height:.84;letter-spacing:-.05em;margin:clamp(12px,5vh,60px) var(--pad) 0 calc(var(--pad) - .06em)}
+.low{margin-top:auto;padding:24px var(--pad) clamp(20px,4vh,40px);display:flex;flex-wrap:wrap;gap:20px 48px;align-items:end;justify-content:space-between}
+.low>div{max-width:min(540px,44vw)}.low p{font-size:clamp(18px,1.6vw,23px);line-height:1.35;font-weight:500}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.beats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(24px,4vw,56px);padding:clamp(40px,6vw,80px) var(--pad)}
+.beat h2{font-size:clamp(34px,4.6vw,68px)}.beat p{margin-top:16px;font-size:18px;font-weight:500;max-width:26em}
+.tags{display:none}
+.live .story{height:520svh}
+.live .stage{position:sticky;top:0;height:100svh;min-height:0}
+.live .hero,.live .beat{transition:opacity .4s,transform .6s cubic-bezier(.16,.8,.2,1),visibility .4s}
+.live .off-stage{opacity:0;transform:translateY(24px);visibility:hidden}
+.live .beats{position:absolute;inset:0;display:block;padding:0;pointer-events:none}
+.live .beat{position:absolute;left:var(--pad);bottom:clamp(32px,9vh,90px);width:min(38vw,520px)}
+.live .tags{display:block;position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s}.live .tags.on{opacity:1}
+.tags ul{list-style:none;margin:0;padding:0}.tags li{position:absolute;left:0;top:0;width:250px;line-height:1.3}
+.tags b{display:block;font-size:19px;line-height:22px;font-weight:700}.tags span{font-size:15px}
+.tags svg{position:absolute;inset:0;width:100%;height:100%}.tags path{stroke:var(--ink);stroke-width:2;fill:none}
+@media(max-width:860px),(max-aspect-ratio:85/100){
+  .nav{gap:4px clamp(10px,3.6vw,18px);font-size:15px;padding-inline:16px}
+  .beats{grid-template-columns:minmax(0,1fr)}
+  .live .beat{width:auto;right:var(--pad);bottom:clamp(24px,5vh,48px)}.live .beat p{font-size:17px;margin-top:10px}
+  .low>div{max-width:none}.low p{font-size:18px}
+  .tags li{width:150px}.tags b{font-size:16px}.tags span{font-size:13.5px;display:block}
+}
+@media(max-height:560px){.hero h1{font-size:clamp(48px,20vh,90px);margin-top:0}.low p{font-size:16px}}
+</style>
+<header class="story" id="top">
+  <div class="stage" id="stage">
+    <picture><source media="(max-aspect-ratio:85/100)" srcset="img/robot-tall.webp"><img class="poster" src="img/robot-wide.webp" data-th-alt="หุ่นยนต์สีขาวทรงกลมมีไอพ่นเล็กสี่ตัว ลอยอยู่เหนือสนามบาสสีส้ม" alt="A round white robot with four small thrusters hovering over an orange basketball court"></picture>
+    <canvas class="gl" id="gl" aria-hidden="true"></canvas>
+    <div class="hero" id="hero">
+      <nav class="nav" aria-label="Main"><a href="#top">Dorn</a><a href="#work" data-th="โปรเจกต์">Projects</a><a href="#off" data-th="กิจกรรม">Activities</a><a href="#contact" data-th="ติดต่อ">Contact</a><button class="lang" type="button" lang="th" aria-label="เปลี่ยนเป็นภาษาไทย">ไทย</button></nav>
+      <h1>Dorn<br>Rakkha</h1>
+      <div class="low">
+        <div><p data-th="นักศึกษาวิศวกรรมคอมพิวเตอร์ ปี 1 ที่ SIIT มหาวิทยาลัยธรรมศาสตร์ ผมทำระบบเรียลไทม์ เว็บแอป และเกม">First-year computer engineering student at SIIT, Thammasat University. I build real-time systems, web apps and games.</p>
+          <div class="acts"><a class="btn" href="#work" data-th="ดูโปรเจกต์">See projects</a><button class="btn alt" id="throw" type="button" hidden data-th="โยนบอลใส่หุ่น">Throw it a ball</button></div></div>
+      </div>
+    </div>
+    <div class="beats" id="beats">
+      <section class="beat"><h2 data-th="มองเห็นก่อนชน">It sees you coming</h2><p data-th="ลำแสง 36 เส้นกวาดไปทั่วสนามและหยุดเมื่อเจอสิ่งกีดขวาง นี่คือหุ่นยนต์จากงาน QNX Hackathon ของผม วาดใหม่เป็น 3D จากต้นฉบับที่จำลองแบบ 2D">36 beams sweep the court and stop at whatever is in the way. This is my QNX hackathon robot, redrawn in 3D from the original 2D simulation.</p></section>
+      <section class="beat"><h2 data-th="ตัดสินใจใน 1 มิลลิวินาที">It decides in a millisecond</h2><p data-th="ตรวจจับ ตัดสินใจ แล้วสั่งไอพ่น วินาทีละพันรอบ ผมเขียนลูปควบคุมนี้ด้วยภาษา C">Sense, decide and fire the thrusters, a thousand times a second. I wrote the control loop in C.</p></section>
+      <section class="beat"><h2 data-th="เล่นบาส 3x3 ด้วย">It plays 3x3</h2><p data-th="ผมก็เล่นเหมือนกัน ปี 2025 ลงแข่งที่สงขลา 3 รายการ นอกสนามผมสร้างงานอย่าง 7 โปรเจกต์ข้างล่างนี้">So do I: three tournaments in Songkhla in 2025. Off the court I build things like the seven projects below.</p></section>
+    </div>
+    <div class="tags" id="tags" aria-hidden="true"><svg id="wires"><path/><path/><path/><path/></svg><ul id="labels">
+      <li><b data-th="LiDAR 36 ลำแสง">36-beam LiDAR</b><span data-th="วัดระยะสิ่งรอบตัว">Measures what is close</span></li><li><b data-th="ลูปควบคุม 1 kHz">1 kHz control loop</b><span data-th="ภาษา C บน QNX 8.0">C on QNX 8.0</span></li><li><b data-th="ส่งข้อมูล 25 Hz">25 Hz telemetry</b><span data-th="แสดงผลสดบนแดชบอร์ด">Feeds a live dashboard</span></li><li><b data-th="ไอพ่น">Thrusters</b><span data-th="ทำงานในรอบเดียวกัน">Fire in the same cycle</span></li></ul></div>
+  </div>
+</header>
+
+<main>
+<style>
+.work{padding-block:clamp(64px,9vw,130px) 0}
+.work .top{display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-between;align-items:end;margin-bottom:clamp(28px,4vw,56px)}
+.work .top p{max-width:420px;color:var(--soft)}
+.big{color:#fff;padding-block:clamp(48px,6vw,96px)}
+.big .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:center}
+.big h3{font-size:clamp(32px,4.2vw,60px)}
+.meta{margin-top:14px;font-weight:600}
+.big p.d{margin-top:20px;font-size:18px;max-width:34em}
+.facts{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid currentColor}
+.facts li{padding:12px 0;border-bottom:1px solid color-mix(in srgb,currentColor 35%,transparent)}
+.links{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:20px;font-weight:650}.links a{padding:10px 0}
+figure{margin:0}figcaption{font-size:14px;margin-top:12px;opacity:.85}
+.shot{border-radius:10px;width:100%}
+.reflex{background:var(--ink)}
+.trip{background:#1557e6}
+.r2s{background:var(--sky);color:var(--ink)}
+.r2s .wrap{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.4vw,20px);align-items:start}
+.phones img{border-radius:clamp(12px,1.8vw,26px)}
+.phones img:nth-child(2){margin-top:12%}.phones img:nth-child(3){margin-top:24%}
+.settle{background:#fff;color:var(--ink);border-radius:10px;padding:clamp(18px,2.4vw,32px);margin-top:clamp(32px,4vw,56px);grid-column:1/-1;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,4fr) minmax(0,4fr);gap:24px clamp(24px,3vw,48px)}
+.settle h4{margin:0 0 8px;font-size:22px;line-height:1.15;font-weight:700;font-stretch:112%}
+.settle h5{margin:0 0 8px;font-size:16px;font-weight:650}
+.settle .btn{margin-top:16px}.settle .btn:hover{background:#1557e6;border-color:#1557e6;color:#fff}
+.settle ul{list-style:none;margin:0;padding:0}.settle li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.settle .neg{color:#b52a00}.settle .pos{color:#0b6b3a}
+@media(max-width:860px){.big .wrap,.r2s .wrap{grid-template-columns:minmax(0,1fr)}.r2s figure{order:2}.settle{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="work" id="work">
+  <div class="wrap top"><h2 data-th="7 โปรเจกต์">Seven projects</h2><p data-th="งานเดี่ยว 2 ชิ้นและงานทีม 5 ชิ้น ตั้งแต่ลูปควบคุม 1 kHz ไปจนถึงประกันที่จ่ายเงินเองอัตโนมัติ">Two personal builds and five team projects, from a 1 kHz control loop to insurance that pays itself out.</p></div>
+
+  <article class="big reflex"><div class="wrap">
+    <div>
+      <h3 data-th="ระบบรีเฟล็กซ์หุ่นยนต์">Robot reflex engine</h3>
+      <p class="meta" data-th="C, QNX 8.0, Python, WebSocket, ธันวาคม 2026">C, QNX 8.0, Python, WebSocket. December 2026</p>
+      <p class="d" data-th="หุ่นยนต์จำลองที่เห็นสิ่งกีดขวางแล้วสั่งไอพ่นได้ภายในรอบ 1 มิลลิวินาทีเดียวกัน แม้ CPU ทุกคอร์กำลังทำงานหนัก เป็นงานเดี่ยวที่ส่งเข้า QNX Global Hackathon 2026">A simulated robot that spots an obstacle and fires its thrusters inside the same one-millisecond cycle, even with every CPU core under load. Personal entry for the QNX Global Hackathon 2026.</p>
+      <ul class="facts">
+        <li data-th="ลูปควบคุม 1 kHz ที่เดินตามพัลส์จากไทเมอร์ของ QNX">1 kHz control loop driven by QNX timer pulses</li>
+        <li data-th="จัดลำดับความสำคัญและส่งข้อความระหว่างเธรด ให้การควบคุมมาก่อนงานส่งข้อมูลและงานถ่วงโหลด">Priority scheduling and message passing keep control ahead of telemetry and stress work</li>
+        <li data-th="แดชบอร์ดสดแสดง jitter รอบที่พลาดเดดไลน์ และเวลาตอบสนอง">Live dashboard for jitter, missed deadlines and reflex latency</li>
+      </ul>
+      <p class="links"><a href="https://youtu.be/BJlus76s00Q" data-th="ดูวิดีโอเดโม">Watch the demo</a><a href="https://github.com/Dorn2550/qnx-reflex-engine" data-th="ดูโค้ด">Read the code</a></p>
+    </div>
+    <figure><img class="shot" src="img/reflex.webp" width="1440" height="900" data-th-alt="แดชบอร์ดแสดงเรดาร์ของหุ่นที่กำลังหลบสิ่งกีดขวาง ข้างกราฟเวลาของลูปและ jitter" alt="Dashboard with a radar view of the robot dodging an obstacle, beside charts of loop time and jitter"><figcaption data-th="แดชบอร์ดขณะหุ่นกำลังหลบ รันจากเวอร์ชัน Linux">The live dashboard mid-dodge, running the Linux build.</figcaption></figure>
+  </div></article>
+
+  <article class="big trip"><div class="wrap">
+    <div>
+      <h3>TripMate</h3>
+      <p class="meta" data-th="React, JavaScript, Supabase, Vite, Vercel, พฤศจิกายน – ธันวาคม 2026">React, JavaScript, Supabase, Vite, Vercel. November to December 2026</p>
+      <p class="d" data-th="เพื่อนเข้าทริปผ่านลิงก์เชิญ แล้ววางแผนรายวัน โหวตที่พัก และหารบิลได้ในที่เดียว เป็นงานเดี่ยว">Friends join a trip by invite link, then plan the days, vote on hotels and split the bills in one place. Personal project.</p>
+      <ul class="facts">
+        <li data-th="เคลียร์เงินในกลุ่ม n คนด้วยการโอนไม่เกิน n–1 ครั้ง ทดสอบกับทริปสุ่ม 2,000 ทริป">Settles a group of n people in at most n–1 transfers, tested on 2,000 randomized trips</li>
+        <li data-th="เก็บเงินเป็นสตางค์จำนวนเต็ม ยอดหารจึงลงตัวเสมอ">Money is stored as whole satang, so split bills always add up</li>
+        <li data-th="สร้าง QR พร้อมเพย์ตามมาตรฐาน EMVCo">PromptPay QR codes built from the EMVCo standard</li>
+        <li data-th="แก้ไขแล้วเห็นผลทันที และซิงก์ทุกเครื่องทุก 5 วินาที">Edits show instantly and sync across phones every 5 seconds</li>
+      </ul>
+      <p class="links"><a href="https://tripmate-three-inky.vercel.app/" data-th="เปิดแอป">Open the app</a><a href="https://github.com/Dorn2550/tripmate-ios" data-th="ดูโค้ด">Read the code</a></p>
+    </div>
+    <figure><div class="phones">
+      <img src="img/trip-1.webp" width="506" height="1100" data-th-alt="หน้าภาพรวมทริปใน TripMate มีสมาชิกสี่คน" alt="TripMate trip overview with four members">
+      <img src="img/trip-2.webp" width="506" height="1100" data-th-alt="หน้าการเงินของ TripMate บอกว่าใครต้องโอนให้ใคร" alt="TripMate money screen listing who pays whom">
+      <img src="img/trip-3.webp" width="506" height="1100" data-th-alt="หน้าโหวตที่พักของ TripMate" alt="TripMate hotel voting screen"></div>
+      <figcaption data-th="หน้าทริป การเงิน และโหวตที่พัก จากเวอร์ชัน iPhone">Trip, money and hotel voting, shown in the iPhone version.</figcaption></figure>
+    <div class="settle">
+      <div><h4 data-th="ลองวิธีเคลียร์เงิน">Try the settling idea</h4><p data-th="จับคู่คนที่ค้างมากที่สุดกับคนที่ต้องได้คืนมากที่สุด ทำซ้ำจนทุกคนเคลียร์หมด">Match the person who owes most with the person owed most, then repeat until everyone is even.</p><button class="btn" id="deal" type="button" data-th="สุ่มทริปใหม่">New trip</button></div>
+      <div><h5 data-th="ยอดหลังจบทริป">Balances after the trip</h5><ul id="bal"></ul></div>
+      <div aria-live="polite"><h5 id="count">Transfers</h5><ul id="pay"></ul></div>
+    </div>
+  </div></article>
+
+  <article class="big r2s"><div class="wrap">
+    <figure><img class="shot" src="img/right2skill.webp" width="1265" height="653" data-th-alt="หน้าแรกของ Right2Skill มีภาพทางเดินจากบ้านไปถึงอาคารบนเนิน" alt="Right2Skill home page in Thai, with an illustrated path from home to a school on a hill"></figure>
+    <div>
+      <h3>Right2Skill</h3>
+      <p class="meta" data-th="หัวหน้าทีม VanGuard (3 คน), ธันวาคม 2026">Team leader, VanGuard (3 people). December 2026</p>
+      <p class="d" data-th="ช่วยเยาวชนกลุ่มเปราะบางอายุ 13–24 ปีค้นหาสิทธิที่ตัวเองได้รับ แล้วสะสมประสบการณ์ทำงานที่มีการรับรองผ่านโปรเจกต์ชุมชน ส่งเข้า MSDHS Social Innovation Hackathon 2027">Helps vulnerable young people aged 13 to 24 find benefits they qualify for, then build verified work experience through community projects. Entry for the MSDHS Social Innovation Hackathon 2027.</p>
+      <ul class="facts">
+        <li data-th="ตอบ 5 คำถามเพื่อจับคู่กับสิทธิ เอกสาร และภารกิจใกล้บ้าน">Five questions match a visitor to benefits, documents and local missions</li>
+        <li data-th="ไม่ต้องล็อกอิน ไม่ถามชื่อจริงหรือเลขบัตรประชาชน">No login, real names or ID numbers</li>
+        <li data-th="แผนนำร่อง 6 เดือนที่สงขลา งบ 145,000 บาท เป้าหมายเยาวชน 60 คนและ 24 ภารกิจ">Six-month Songkhla pilot plan: THB 145,000 for 60 young people and 24 missions</li>
+      </ul>
+      <p class="links"><a href="https://dorn2550.github.io/right2skill/" data-th="เปิดต้นแบบ">Open the prototype</a></p>
+    </div>
+  </div></article>
+</section>
+
+<style>
+.four{padding-block:clamp(56px,7vw,110px)}
+.four .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(48px,6vw,88px) clamp(20px,3vw,44px)}
+.pic{aspect-ratio:16/10;border-radius:10px;overflow:hidden;display:flex;align-items:flex-start;justify-content:center;background:var(--bg)}
+.pic>img{width:100%;height:100%;object-fit:cover;object-position:var(--at,50% 0)}
+.pic.in{padding:8% 8% 0}.pic.in>img{height:auto;border-radius:8px 8px 0 0}
+.pic.two{gap:5%;padding:7% 12% 0}.pic.two>img{width:36%;height:auto;border-radius:16px}.pic.two>img:last-child{margin-top:9%}
+.four h3{font-size:clamp(27px,2.7vw,38px);margin-top:24px}
+.four .meta{margin-top:10px}.four .d{margin-top:12px;color:var(--soft);max-width:36em}.four .links{margin-top:10px}
+@media(max-width:700px){.four .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="four" aria-label="More projects"><div class="wrap">
+  <article><div class="pic" style="--bg:#0b4a2c"><img src="img/smartflood.webp" width="1265" height="790" loading="lazy" data-th-alt="ต้นแบบ SmartFlood: มือถือแสดงแผนที่เสี่ยงน้ำท่วม ข้างแถบปรับฝนและฝุ่น" alt="SmartFlood prototype: a phone with a flood risk map beside sliders for rain and dust"></div>
+    <h3>Prevent & Pay</h3><p class="meta" data-th="หัวหน้าทีม HighGround (3 คน), ธันวาคม 2026">Team leader, HighGround (3 people). December 2026</p>
+    <p class="d" data-th="ประกันรถที่เตือนก่อนน้ำท่วม 1–2 ชั่วโมง และจ่ายเงินให้อัตโนมัติถ้าย้ายรถไม่ทัน จะจ่ายเมื่อฝนตกตั้งแต่ 80 มม./ชม. และรถอยู่ในพื้นที่น้ำท่วมครบ 30 นาที เพื่อลดการเคลมเท็จ ส่งเข้า Thaivivat Innovation Camp 5">Car insurance that warns drivers 1 to 2 hours before a flood and pays out by itself if the car can’t be moved. A payout needs both 80 mm of rain an hour and 30 minutes in a flood zone, which cuts false claims. Entry for Thaivivat Innovation Camp 5.</p>
+    <p class="links"><a href="https://smartflood-climate-care.vercel.app/" data-th="เปิดต้นแบบ">Open the prototype</a></p></article>
+  <article><div class="pic" style="--bg:#0e4a5c"><img src="img/blockbound.webp" width="1280" height="720" loading="lazy" data-th-alt="ภาพโปรโมต BlockBound: เด็กชายพิกเซลอาร์ตใส่แว่นลอยอยู่กลางบล็อกโค้ด" alt="BlockBound key art: a pixel-art boy in glasses floating among code blocks"></div>
+    <h3>BlockBound</h3><p class="meta" data-th="ทีม 3 คน, Godot 4, กุมภาพันธ์ – กรกฎาคม 2025">Team of 3, Godot 4. February to July 2025</p>
+    <p class="d" data-th="เกมผจญภัยแก้ปริศนา 2D ที่สอนการเรียงลำดับคำสั่งและลูปให้ผู้เล่นอายุ 10–18 ปีด้วยการต่อบล็อกโค้ด ได้รับทุนจาก สวทช. ในการแข่งขัน NSC ครั้งที่ 27 และได้คะแนนความพึงพอใจเฉลี่ย 4.44 จาก 5">A 2D puzzle adventure that teaches sequencing and loops to players aged 10 to 18 by snapping code blocks together. Funded by NSTDA for the 27th National Software Contest and rated 4.44 out of 5 by its players.</p>
+    <p class="links"><a href="https://drive.google.com/drive/folders/1HD0F_kfwHIGv-Qw8Y01PslqPc4yt8mTG?usp=drive_link" data-th="ดูไฟล์โปรเจกต์">See the project files</a></p></article>
+  <article><div class="pic in" style="--bg:#8fe3ad"><img src="img/ecovalidate.webp" width="1052" height="780" loading="lazy" data-th-alt="แดชบอร์ด EcoValidate มีคะแนนสีเขียว แคมเปญ และช่องสแกนข้อความ" alt="EcoValidate dashboard with a green score, active campaigns and a box to scan a new claim"></div>
+    <h3>EcoValidate</h3><p class="meta" data-th="เข้ารอบสุดท้าย Beyond Green มหาวิทยาลัยเกษตรศาสตร์, ตุลาคม 2026">Finalist, Beyond Green, Kasetsart University. October 2026</p>
+    <p class="d" data-th="ตรวจคำกล่าวอ้างด้านสิ่งแวดล้อมของบริษัทก่อนเผยแพร่ โดย AI ตรวจถ้อยคำ เทียบกับข้อมูล ESG แล้วให้คนอนุมัติขั้นสุดท้าย ออกแบบแดชบอร์ด 5 หน้าใน Figma กับทีม 4 คน">Checks a company’s environmental claims before they go public: AI reads the wording, ESG data backs it up, and a person gives final approval. Five dashboard screens in Figma, built in a team of 4.</p>
+    <p class="links"><a href="https://www.figma.com/design/FoUZ9DHWGam4sl8EevlCRr/EcoValidate?node-id=0-1" data-th="เปิดใน Figma">Open in Figma</a></p></article>
+  <article><div class="pic two" style="--bg:var(--court)"><img src="img/grab-1.webp" width="393" height="852" loading="lazy" data-th-alt="หน้าแรก GrabVoice แสดงยอดขายวันนี้และคำแนะนำ" alt="GrabVoice home screen with today's sales and a suggestion"><img src="img/grab-2.webp" width="393" height="852" loading="lazy" data-th-alt="หน้ากำไรรายเมนูของ GrabVoice" alt="GrabVoice menu profit screen"></div>
+    <h3>GrabVoice</h3><p class="meta" data-th="ทีม GrowUp (4 คน), GrabSpark 2026, ตุลาคม 2026">GrowUp team (4 people), GrabSpark 2026. October 2026</p>
+    <p class="d" data-th="แนวคิดผู้ช่วยสั่งงานด้วยเสียงภาษาไทยสำหรับเจ้าของร้านอาหารเล็ก เปลี่ยนยอดขายและต้นทุนให้เป็นคำแนะนำที่กดทำได้ในครั้งเดียว มีหน้าจอมือถือ 6 หน้าและแผนธุรกิจที่มีรายได้ 3 ทาง">A Thai voice assistant concept for small restaurant owners. It turns sales and costs into one-tap actions, across six mobile screens and a business case with three revenue streams.</p>
+    <p class="links"><a href="https://www.figma.com/design/lc6hiMBViBNqEQlBvXmJJV/Grab" data-th="เปิดใน Figma">Open in Figma</a></p></article>
+</div></section>
+
+<style>
+.off{background:var(--ink);color:#fff;padding-block:clamp(64px,8vw,120px)}
+.off .top{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:32px}
+.arrows{display:flex;gap:8px;flex:none}.arrows button{width:48px;height:48px;border:2px solid #fff;border-radius:6px;background:none;color:#fff;cursor:pointer;display:grid;place-items:center}.arrows button:hover{background:#fff;color:var(--ink)}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-inline:max(var(--pad),calc((100vw - 1360px)/2 + var(--pad)));scroll-padding-inline:max(var(--pad),calc((100vw - 1360px)/2 + var(--pad)));scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail figure{flex:0 0 min(82vw,520px);scroll-snap-align:start}
+.rail img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px}
+.rail figcaption{font-size:16px;opacity:1}
+.log{list-style:none;margin:clamp(40px,5vw,72px) 0 0;padding:0;border-top:1px solid #6b625c}
+.log li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 32px;padding:14px 0;border-bottom:1px solid #443c37}
+.log b{font-weight:600}.log span{color:#cfc6c0}
+</style>
+<section class="off" id="off">
+  <div class="wrap top"><h2 data-th="แข่งขัน เข้าค่าย ลงสนาม">Contests, camps and courts</h2><div class="arrows"><button type="button" id="prev" aria-label="Previous photos"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 4 6 10l6 6"/></svg></button><button type="button" id="next" aria-label="Next photos"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m8 4 6 6-6 6"/></svg></button></div></div>
+  <div class="rail" id="rail" tabindex="0" role="region" aria-label="Activity photos">
+    <figure><img src="img/psu-code.webp" width="1000" height="563" data-th-alt="นักเรียนสองคนถือป้ายรางวัลรองชนะเลิศอันดับ 2 ในงาน PSU Open House" alt="Two students holding a second runner-up award sign at PSU Open House"><figcaption data-th="รองชนะเลิศอันดับ 2 แข่งเขียนโปรแกรม PSU Open House 2025">Second runner-up, programming, PSU Open House 2025</figcaption></figure>
+    <figure><img src="img/nsc.webp" width="1000" height="665" data-th-alt="นักเรียนนำเสนอซอฟต์แวร์ให้กรรมการที่บูธแข่งขัน" alt="Students presenting their software to a judge at a contest booth"><figcaption data-th="นำเสนอ BlockBound ในงาน NSC 2025">Presenting BlockBound at NSC 2025</figcaption></figure>
+    <figure><img src="img/basketball.webp" width="1000" height="547" data-th-alt="ผู้เล่นสี่คนยืนกอดอกหน้าป้ายบาสเกตบอล 3x3" alt="Four players with arms crossed in front of a 3x3 basketball banner"><figcaption data-th="บาสเกตบอล 3x3 สงขลา">3x3 basketball, Songkhla</figcaption></figure>
+    <figure><img src="img/cscamp.webp" width="1000" height="667" data-th-alt="นักเรียนในห้องคอมพิวเตอร์กับพี่เลี้ยง" alt="Students working in a computer lab with a mentor"><figcaption data-th="CS Camp 16 ที่ สจล.">CS Camp 16 at KMITL</figcaption></figure>
+    <figure><img src="img/singapore.webp" width="1000" height="750" data-th-alt="กลุ่มนักเรียนถือป้ายหน้าเมอร์ไลออน สิงคโปร์" alt="A school group with a banner in front of the Merlion in Singapore"><figcaption data-th="ทัศนศึกษา EGL ที่สิงคโปร์">EGL study trip, Singapore</figcaption></figure>
+    <figure><img src="img/psu-web.webp" width="1000" height="667" data-th-alt="นักเรียนสองคนตั้งใจทำงานหลังจอคอมพิวเตอร์" alt="Two students concentrating behind a computer monitor"><figcaption data-th="แข่งออกแบบเว็บไซต์ PSU Open House 2024">Web design competition, PSU Open House 2024</figcaption></figure>
+  </div>
+  <div class="wrap"><ul class="log">
+    <li><b data-th="แข่งบาสเกตบอล 3x3 สงขลา (3 รายการ รุ่น U18 และประชาชน)">3x3 basketball tournaments, Songkhla (3 events, U18 and Open)</b><span data-th="มีนาคม – ธันวาคม 2025">March to December 2025</span></li>
+    <li><b data-th="แข่งขันเขียนโปรแกรม PSU Open House">Programming competition, PSU Open House</b><span data-th="กันยายน 2025">September 2025</span></li>
+    <li><b data-th="EGL Roam Around ทัศนศึกษา 4 วันที่มาเลเซียและสิงคโปร์">EGL Roam Around, a 4-day study trip to Malaysia and Singapore</b><span data-th="กุมภาพันธ์ 2025">February 2025</span></li>
+    <li><b data-th="แข่งขันออกแบบเว็บไซต์ PSU Open House">Web design competition, PSU Open House</b><span data-th="กันยายน 2024">September 2024</span></li>
+    <li><b data-th="โครงการนักพัฒนามืออาชีพ สจล.">Professional Developer Program, KMITL</b><span data-th="กรกฎาคม – สิงหาคม 2024">July to August 2024</span></li>
+    <li><b data-th="CS Camp 16 สจล. เรียน Java, OOP และอัลกอริทึม">CS Camp 16, KMITL: Java, OOP and algorithms</b><span data-th="เมษายน 2024">April 2024</span></li>
+    <li><b data-th="PIM Young Creative Program พื้นฐานวิศวกรรมและเทคโนโลยี">PIM Young Creative Program: engineering and technology</b><span data-th="กุมภาพันธ์ 2024">February 2024</span></li>
+  </ul></div>
+</section>
+
+<style>
+.cv{padding-block:clamp(64px,8vw,120px)}
+.cv .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px clamp(32px,6vw,96px)}
+.cv h2{font-size:clamp(30px,3.4vw,46px);margin-bottom:24px}
+.cv h3{font-size:22px;line-height:1.2;letter-spacing:-.01em}
+.cv .ed{padding:18px 0;border-top:1px solid var(--line)}.cv .ed p{color:var(--soft);margin-top:4px}
+.cv dl{margin:0}.cv dl div{padding:18px 0;border-top:1px solid var(--line)}.cv dt{font-weight:700}.cv dd{margin:4px 0 0;color:var(--soft)}
+@media(max-width:700px){.cv .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="cv"><div class="wrap">
+  <div><h2 data-th="การศึกษา">Education</h2>
+    <div class="ed"><h3 data-th="มหาวิทยาลัยธรรมศาสตร์ (SIIT)">Thammasat University (SIIT)</h3><p data-th="วิศวกรรมศาสตรบัณฑิต สาขาวิศวกรรมคอมพิวเตอร์และวิศวกรรมดิจิทัล">B.Eng. in Computer Engineering and Digital Engineering</p><p data-th="สิงหาคม 2026 – ปัจจุบัน GPAX 3.00 / 4.00">August 2026 to present. GPAX 3.00 / 4.00</p></div>
+    <div class="ed"><h3 data-th="โรงเรียนมหาวชิราวุธ จังหวัดสงขลา">Mahavajiravudh Songkhla School</h3><p data-th="โครงการ EGL (English Gifted Learner)">English Gifted Learner (EGL) program</p><p>GPAX 3.82 / 4.00</p></div>
+  </div>
+  <div><h2 data-th="ทักษะ">Skills</h2><dl>
+    <div><dt data-th="เขียนโค้ด">Code</dt><dd>Python, Java, JavaScript, React, C, HTML/CSS, GDScript</dd></div>
+    <div><dt data-th="เครื่องมือ">Tools</dt><dd data-th="QNX, Supabase, Godot, Figma, Vercel, เครื่องมือ AI">QNX, Supabase, Godot, Figma, Vercel, AI tools</dd></div>
+    <div><dt data-th="ภาษา">Languages</dt><dd data-th="ไทย (ภาษาแม่), อังกฤษ (ใช้ทำงานได้ เรียนหลักสูตรภาษาอังกฤษ)">Thai (native), English (working proficiency, English-medium degree)</dd></div>
+    <div><dt data-th="ความสนใจ">Interests</dt><dd data-th="AI, ระบบเรียลไทม์, พัฒนาเกม, การลงทุน, บาสเกตบอล, ท่องเที่ยว">AI, real-time systems, game development, investing, basketball, travel</dd></div>
+  </dl></div>
+</div></section>
+</main>
+
+<style>
+.end{background:var(--court);padding-block:clamp(64px,9vw,130px) 32px}
+.end h2{font-size:clamp(40px,7.4vw,112px);font-weight:800;font-stretch:122%;letter-spacing:-.04em;line-height:.94}
+.end .wrap{position:relative}.foot{position:absolute;right:0;top:-6%;width:50%;height:clamp(320px,38vw,560px)}.foot .gl{opacity:1}
+@media(max-width:860px){.foot{position:relative;width:100%;height:300px;top:0;margin-bottom:8px}html:not(.live) .foot{display:none}}
+.end .say{position:relative;pointer-events:none}.end .say a,.end .say button{pointer-events:auto}
+.end p.d{margin:20px 0 28px;font-size:19px;max-width:32em;font-weight:500}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+.mail a{font-size:clamp(20px,2.5vw,34px);font-weight:700;overflow-wrap:anywhere}
+.or{margin-top:10px;font-size:18px;font-weight:500}.or a{font-weight:650}
+.end nav{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:clamp(56px,8vw,110px);padding-top:16px;border-top:2px solid var(--ink);font-weight:600}
+.end nav a{padding:10px 0}.end nav span{margin-left:auto;padding:10px 0}
+</style>
+<footer class="end" id="contact"><div class="wrap">
+  <div class="foot" id="foot"></div><div class="say"><h2 data-th="มาสร้างอะไร&lt;br>ด้วยกัน">Let’s build<br>something</h2>
+  <p class="d" data-th="หาทีมแฮกกาธอน เด็กฝึกงาน หรือโปรเจกต์ที่ขาดวิศวกรอีกคน ส่งอีเมลมาได้เลยครับ">Hackathon team, internship or a project that needs one more engineer: send me an email.</p>
+  <div class="mail"><a href="mailto:dorn050250@gmail.com">dorn050250@gmail.com</a><button class="btn alt" id="copy" type="button" aria-live="polite" data-th="คัดลอกอีเมล">Copy address</button></div>
+  <p class="or"><span data-th="หรือ">or</span> <a href="mailto:lakkana8755@gmail.com">lakkana8755@gmail.com</a></p></div>
+  <nav aria-label="Profiles"><a href="https://github.com/Dorn2550">GitHub</a><a href="https://www.linkedin.com/in/dorn-rakkha-942b1138b/">LinkedIn</a><a href="https://www.instagram.com/d._.dorn/">Instagram</a><button class="lang" type="button" lang="th" aria-label="เปลี่ยนเป็นภาษาไทย">ไทย</button><span>Dorn Rakkha, 2026</span></nav>
+</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+let th=false,redraw=()=>{};const say=(en,t)=>th?t:en;
+
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,rnd=(a,b)=>a+Math.random()*(b-a);
+
+/* ---------- TripMate: greedy settlement in whole satang ---------- */
+const who=['Dorn','Ninja','PJ','Fah','Mek'],baht=s=>'฿'+(Math.abs(s)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function deal(){
+  const n=who.length,bal=who.map(()=>0);
+  for(let k=0;k<6;k++){const amt=Math.floor(rnd(20000,480000)),p=Math.floor(rnd(0,n)),share=Math.floor(amt/n),extra=amt-share*n;bal[p]+=amt;bal.forEach((_,i)=>bal[i]-=share+(i<extra?1:0))}
+  const b=[...bal],pay=[];
+  while(b.some(x=>x)){const lo=b.indexOf(Math.min(...b)),hi=b.indexOf(Math.max(...b)),a=Math.min(-b[lo],b[hi]);b[lo]+=a;b[hi]-=a;pay.push([lo,hi,a])}
+  redraw=()=>{
+  $('bal').innerHTML=who.map((w,i)=>`<li><span>${w}</span><span class="${bal[i]<0?'neg':'pos'}">${bal[i]<0?say('owes','ค้าง'):say('is owed','ได้คืน')} ${baht(bal[i])}</span></li>`).join('');
+  $('pay').innerHTML=pay.map(([f,t,a])=>`<li><span>${who[f]} ${say('pays','โอนให้')} ${who[t]}</span><span>${baht(a)}</span></li>`).join('');
+  $('count').textContent=say(`Settled in ${pay.length} transfer${pay.length>1?'s':''}`,`เคลียร์จบใน ${pay.length} ครั้ง`)};
+  redraw();
+}
+$('deal').addEventListener('click',deal);deal();
+
+/* ---------- Photos and contact ---------- */
+const rail=$('rail'),slide=d=>rail.scrollBy({left:d*rail.firstElementChild.offsetWidth,behavior:still?'auto':'smooth'});
+$('prev').addEventListener('click',()=>slide(-1));$('next').addEventListener('click',()=>slide(1));
+rail.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();slide(d)}});
+$('copy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('dorn050250@gmail.com');b.textContent=say('Copied','คัดลอกแล้ว')}catch{b.textContent=say('Select the address to copy','เลือกข้อความแล้วคัดลอกเอง')}setTimeout(()=>b.textContent=say('Copy address','คัดลอกอีเมล'),2200)});
+
+/* ---------- Thai / English: Thai text sits in data-th beside each English original ---------- */
+const whole=/โปรเจกต์|รีเฟล็กซ์|เรียลไทม์|อัลกอริทึม|เข้าค่าย|ลงสนาม|นอกสนาม|พึงพอใจ|ออกแบบ|รายวัน|แฮกกาธอน|แดชบอร์ด|หุ่นยนต์|มิลลิวินาที|สิ่งกีดขวาง|สวทช\.|สจล\./g; // words browsers tend to split
+function speak(on){
+  th=on;document.documentElement.lang=on?'th':'en';
+  for(const e of document.querySelectorAll('[data-th]')){e.dataset.en??=e.innerHTML;e.innerHTML=on?e.dataset.th.replace(whole,'<i class="nw">$&</i>'):e.dataset.en}
+  for(const e of document.querySelectorAll('[data-th-alt]')){e.dataset.enAlt??=e.alt;e.alt=on?e.dataset.thAlt:e.dataset.enAlt}
+  for(const b of document.querySelectorAll('.lang')){b.textContent=on?'EN':'ไทย';b.lang=on?'en':'th';b.setAttribute('aria-label',on?'Switch to English':'เปลี่ยนเป็นภาษาไทย')}
+  redraw();
+}
+let saved;try{saved=localStorage.getItem('lang')}catch{}
+if((saved||navigator.language||'').startsWith('th'))speak(true);
+document.querySelectorAll('.lang').forEach(b=>b.addEventListener('click',()=>{speak(!th);try{localStorage.setItem('lang',th?'th':'en')}catch{}}));
+}
+</script>
+<script type="module">
+const root=document.documentElement,$=i=>document.getElementById(i),beats=[...document.querySelectorAll('.beat')],spans=[[.24,.45],[.55,.77],[.88,2]];
+const show=p=>{$('hero').classList.toggle('off-stage',p>.12);beats.forEach((b,i)=>b.classList.toggle('off-stage',p<spans[i][0]||p>spans[i][1]))};
+if(root.classList.contains('live')){
+  show(0);
+  try{
+    const {start}=await import('./assets/robot.js');
+    const bot=start({canvas:$('gl'),story:$('top'),foot:$('foot'),labels:$('labels'),wires:$('wires'),onProgress:(p,end)=>end||show(p)});
+    $('throw').hidden=false;$('throw').addEventListener('click',()=>bot.toss());
+    requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.add('ready')));window.__bot=bot;
+  }catch(e){console.warn('3D is off:',e);root.classList.remove('live');document.querySelectorAll('.off-stage').forEach(x=>x.classList.remove('off-stage'))}
+}
+</script>
+</body>
+</html>
